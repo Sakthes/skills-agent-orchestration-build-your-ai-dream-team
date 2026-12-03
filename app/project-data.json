@@ -1,0 +1,46 @@
+{
+  "projects": [
+    {
+      "name": "Atlas Website Refresh",
+      "owner": "Mona Patel",
+      "status": "On track",
+      "recentActivity": "Homepage review completed; content updates are underway.",
+      "priority": "High"
+    },
+    {
+      "name": "Mobile Checkout",
+      "owner": "Jordan Lee",
+      "status": "At risk",
+      "recentActivity": "Payment provider testing is taking longer than planned.",
+      "priority": "Critical"
+    },
+    {
+      "name": "Customer Insights",
+      "owner": "Sam Rivera",
+      "status": "Blocked",
+      "recentActivity": "Waiting on access to the latest analytics export.",
+      "priority": "High"
+    },
+    {
+      "name": "Team Onboarding",
+      "owner": "Avery Chen",
+      "status": "Complete",
+      "recentActivity": "Guides and welcome checklist published this week.",
+      "priority": "Low"
+    },
+    {
+      "name": "Partner Portal",
+      "owner": "Taylor Morgan",
+      "status": "On track",
+      "recentActivity": "The account settings prototype is ready for feedback.",
+      "priority": "Medium"
+    },
+    {
+      "name": "Quarterly Planning",
+      "owner": "Riley Brooks",
+      "status": "At risk",
+      "recentActivity": "Two team estimates are still outstanding.",
+      "priority": "Medium"
+    }
+  ]
+}

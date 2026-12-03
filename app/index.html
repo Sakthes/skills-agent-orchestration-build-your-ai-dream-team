@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A clear overview of project status, ownership, activity, and priority.">
+    <title>Project Pulse</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer>
+      const requiredProjectFields = ["name", "owner", "status", "recentActivity", "priority"];
+      const validStatuses = new Set(["On track", "At risk", "Blocked", "Complete"]);
+      const validPriorities = new Set(["Low", "Medium", "High", "Critical"]);
+
+      function isValidProject(project) {
+        return project !== null
+          && typeof project === "object"
+          && requiredProjectFields.every((field) => (
+            typeof project[field] === "string" && project[field].trim().length > 0
+          ))
+          && validStatuses.has(project.status)
+          && validPriorities.has(project.priority);
+      }
+
+      function createTextElement(tagName, className, text) {
+        const element = document.createElement(tagName);
+        element.className = className;
+        element.textContent = text;
+        return element;
+      }
+
+      function renderProjects(projects) {
+        const container = document.querySelector("#project-content");
+        container.replaceChildren();
+
+        if (projects.length === 0) {
+          const emptyState = createTextElement(
+            "p",
+            "dashboard-state dashboard-state--empty",
+            "There are no projects to show right now."
+          );
+          emptyState.setAttribute("role", "status");
+          emptyState.setAttribute("aria-live", "polite");
+          container.append(emptyState);
+          return;
+        }
+
+        const grid = document.createElement("div");
+        grid.className = "project-grid";
+        grid.setAttribute("role", "list");
+        grid.setAttribute("aria-label", "Projects");
+
+        projects.forEach((project) => {
+          const card = document.createElement("article");
+          card.className = "project-card";
+          card.setAttribute("role", "listitem");
+
+          const heading = createTextElement("h2", "project-card__title", project.name);
+          const meta = document.createElement("div");
+          meta.className = "project-card__meta";
+
+          const statusClass = project.status.toLowerCase().replaceAll(" ", "-");
+          const status = createTextElement(
+            "span",
+            `status-badge status-badge--${statusClass}`,
+            project.status
+          );
+          const priorityClass = project.priority.toLowerCase();
+          const priority = document.createElement("span");
+          priority.className = `priority priority--${priorityClass}`;
+          priority.append(
+            createTextElement("span", "priority__label", "Priority"),
+            document.createTextNode(` ${project.priority}`)
+          );
+          meta.append(status, priority);
+
+          const owner = document.createElement("p");
+          owner.className = "project-card__owner";
+          owner.append(
+            createTextElement("span", "project-card__label", "Owner"),
+            document.createTextNode(` ${project.owner}`)
+          );
+
+          const activity = document.createElement("p");
+          activity.className = "project-card__activity";
+          activity.append(
+            createTextElement("span", "project-card__label", "Recent activity"),
+            document.createTextNode(project.recentActivity)
+          );
+
+          card.append(heading, meta, owner, activity);
+          grid.append(card);
+        });
+
+        container.append(grid);
+      }
+
+      function showError() {
+        const container = document.querySelector("#project-content");
+        container.replaceChildren();
+
+        const errorState = document.createElement("div");
+        errorState.className = "dashboard-state dashboard-state--error";
+        errorState.setAttribute("role", "alert");
+        errorState.append(
+          createTextElement("p", "", "We couldn’t load the project data. Please try again.")
+        );
+
+        const retryButton = createTextElement("button", "retry-button", "Try again");
+        retryButton.type = "button";
+        retryButton.addEventListener("click", loadProjects);
+        errorState.append(retryButton);
+        container.append(errorState);
+      }
+
+      async function loadProjects() {
+        const container = document.querySelector("#project-content");
+        const loadingState = createTextElement(
+          "p",
+          "dashboard-state dashboard-state--loading",
+          "Loading projects…"
+        );
+        loadingState.setAttribute("role", "status");
+        loadingState.setAttribute("aria-live", "polite");
+        container.replaceChildren(loadingState);
+
+        try {
+          const response = await fetch("project-data.json");
+          if (!response.ok) {
+            throw new Error("Project data request failed");
+          }
+
+          const data = await response.json();
+          if (
+            data === null
+            || typeof data !== "object"
+            || !Array.isArray(data.projects)
+            || !data.projects.every(isValidProject)
+          ) {
+            throw new Error("Project data has an invalid format");
+          }
+
+          renderProjects(data.projects);
+        } catch {
+          showError();
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", loadProjects);
+    </script>
+  </head>
+  <body>
+    <main class="dashboard" aria-labelledby="dashboard-title">
+      <header class="dashboard__header">
+        <p class="dashboard__eyebrow">Team overview</p>
+        <h1 id="dashboard-title">Project Pulse</h1>
+        <p class="dashboard__intro">A calm, clear view of what’s moving and where attention is needed.</p>
+      </header>
+      <section id="project-content" aria-labelledby="dashboard-title">
+        <p class="dashboard-state dashboard-state--loading" role="status" aria-live="polite">
+          Loading projects…
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

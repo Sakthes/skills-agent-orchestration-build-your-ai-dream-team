@@ -1,0 +1,251 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #172033;
+  background: #f5f7fa;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #f5f7fa;
+}
+
+.dashboard {
+  width: min(100% - 48px, 1200px);
+  margin: 0 auto;
+  padding: 64px 0 80px;
+}
+
+.dashboard__header {
+  max-width: 680px;
+  margin-bottom: 36px;
+}
+
+.dashboard__eyebrow {
+  margin: 0 0 10px;
+  color: #2457c5;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dashboard__header h1 {
+  margin: 0;
+  color: #172033;
+  font-size: clamp(2.2rem, 5vw, 3.25rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.dashboard__intro {
+  margin: 14px 0 0;
+  color: #526174;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.project-card {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #d8e0ea;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(23 32 51 / 5%);
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.project-card:hover {
+  box-shadow: 0 10px 28px rgb(23 32 51 / 9%);
+  transform: translateY(-2px);
+}
+
+.project-card__title {
+  margin: 0 0 18px;
+  color: #172033;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.project-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 22px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.status-badge--on-track {
+  border-color: #b7e2ca;
+  color: #17623b;
+  background: #e8f6ee;
+}
+
+.status-badge--at-risk {
+  border-color: #f0d39a;
+  color: #784b00;
+  background: #fff4d9;
+}
+
+.status-badge--blocked {
+  border-color: #efb9b9;
+  color: #8d2929;
+  background: #fdecec;
+}
+
+.status-badge--complete {
+  border-color: #ccd5e0;
+  color: #39475a;
+  background: #edf1f5;
+}
+
+.priority {
+  color: #526174;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.priority__label {
+  font-weight: 650;
+}
+
+.priority--high,
+.priority--critical {
+  color: #7b2c2c;
+}
+
+.project-card__owner,
+.project-card__activity {
+  margin: 0;
+  color: #526174;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.project-card__owner {
+  margin-bottom: 14px;
+}
+
+.project-card__label {
+  display: block;
+  margin-bottom: 3px;
+  color: #526174;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dashboard-state {
+  margin: 0;
+  padding: 28px;
+  border: 1px solid #d8e0ea;
+  border-radius: 14px;
+  color: #526174;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(23 32 51 / 4%);
+  line-height: 1.6;
+}
+
+.dashboard-state--error {
+  border-color: #efb9b9;
+  color: #702424;
+  background: #fffafa;
+}
+
+.dashboard-state--error p {
+  margin: 0 0 16px;
+}
+
+.retry-button {
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid #2457c5;
+  border-radius: 8px;
+  color: #fff;
+  background: #2457c5;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.retry-button:hover {
+  border-color: #19449f;
+  background: #19449f;
+}
+
+:focus-visible {
+  outline: 3px solid #2457c5;
+  outline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .dashboard {
+    width: min(100% - 40px, 560px);
+    padding: 40px 0 56px;
+  }
+
+  .dashboard__header {
+    margin-bottom: 28px;
+  }
+
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .project-card {
+    padding: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
